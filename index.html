@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Game Store</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+  <h1>Game Store</h1>
+  <button onclick="loadGames()">Refresh Store</button>
+  <div id="games"></div>
+
+<script>
+async function loadGames() {
+  const res = await fetch("http://localhost:3000/store");
+  const games = await res.json();
+
+  const container = document.getElementById("games");
+  container.innerHTML = "";
+
+  games.forEach(g => {
+    const div = document.createElement("div");
+    div.style.border = "1px solid #ccc";
+    div.style.padding = "10px";
+    div.style.marginTop = "10px";
+
+    div.innerHTML = `
+      <h3>${g.title}</h3>
+      <p>${g.description}</p>
+      <strong>$${g.price}</strong>
+    `;
+
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
